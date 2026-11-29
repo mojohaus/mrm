@@ -1,7 +1,3 @@
-title: Usage
-author: Stephen Connolly
-date: 2011-11-22
-
 <!---
 Copyright 2011 Stephen Connolly
 

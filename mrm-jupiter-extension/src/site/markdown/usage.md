@@ -1,7 +1,3 @@
-title: Usage
-author: Robert Scholte
-date: 2026-07-27
-
 <!---
 Copyright 2026 Robert Scholte
 

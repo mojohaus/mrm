@@ -1,5 +1,3 @@
-title: Introduction
-
 <!---
 Copyright 2026 Robert Scholte
 
