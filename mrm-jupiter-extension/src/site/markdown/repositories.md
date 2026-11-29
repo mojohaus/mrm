@@ -1,5 +1,3 @@
-title: Repository Types
-
 <!---
 Copyright MojoHaus and contributors
 
