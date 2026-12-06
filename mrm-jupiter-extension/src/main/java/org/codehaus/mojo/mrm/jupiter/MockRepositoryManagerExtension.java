@@ -15,8 +15,6 @@
  */
 package org.codehaus.mojo.mrm.jupiter;
 
-import javax.inject.Provider;
-
 import java.io.Closeable;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -24,9 +22,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.function.Supplier;
 
 import org.apache.maven.repository.internal.MavenRepositorySystemUtils;
@@ -41,13 +37,8 @@ import org.codehaus.mojo.mrm.impl.transform.TransformDirectiveSourceFactory;
 import org.codehaus.mojo.mrm.jetty.FileSystemServer;
 import org.codehaus.mojo.mrm.jetty.FileSystemServerException;
 import org.codehaus.mojo.mrm.plugin.FactoryHelper;
-import org.codehaus.plexus.archiver.Archiver;
-import org.codehaus.plexus.archiver.ear.EarArchiver;
-import org.codehaus.plexus.archiver.jar.JarArchiver;
 import org.codehaus.plexus.archiver.manager.ArchiverManager;
-import org.codehaus.plexus.archiver.manager.DefaultArchiverManager;
-import org.codehaus.plexus.archiver.war.WarArchiver;
-import org.codehaus.plexus.archiver.zip.ZipArchiver;
+import org.codehaus.plexus.archiver.manager.ServiceLoaderArchiverManager;
 import org.eclipse.aether.DefaultRepositorySystemSession;
 import org.eclipse.aether.RepositorySystem;
 import org.eclipse.aether.repository.LocalRepository;
@@ -264,12 +255,7 @@ class MockRepositoryManagerExtension implements BeforeAllCallback, AfterAllCallb
     }
 
     private static ArchiverManager createArchiverManager() {
-        Map<String, Provider<Archiver>> archivers = new HashMap<>(4);
-        archivers.put("jar", JarArchiver::new);
-        archivers.put("zip", ZipArchiver::new);
-        archivers.put("war", WarArchiver::new);
-        archivers.put("ear", EarArchiver::new);
-        return new DefaultArchiverManager(archivers, Map.of(), Map.of());
+        return new ServiceLoaderArchiverManager();
     }
 
     private static RemoteRepository toRemoteRepository(RemoteRepo repo) {
