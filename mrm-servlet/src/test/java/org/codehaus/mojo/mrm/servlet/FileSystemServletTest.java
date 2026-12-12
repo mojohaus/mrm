@@ -6,7 +6,8 @@ import javax.servlet.ServletOutputStream;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import org.apache.commons.io.input.NullInputStream;
+import java.io.InputStream;
+
 import org.codehaus.mojo.mrm.api.maven.ArtifactStore;
 import org.codehaus.mojo.mrm.impl.maven.ArtifactStoreFileSystem;
 import org.junit.jupiter.api.BeforeEach;
@@ -51,7 +52,7 @@ class FileSystemServletTest {
         when(request.getPathInfo()).thenReturn("/commons/commons/1.0/commons-1.0.pom");
         when(response.getOutputStream()).thenReturn(servletOutputStream);
 
-        when(store.get(any())).thenReturn(new NullInputStream());
+        when(store.get(any())).thenReturn(InputStream.nullInputStream());
 
         servlet = new FileSystemServlet(new ArtifactStoreFileSystem(store));
         servlet.init(servletConfig);

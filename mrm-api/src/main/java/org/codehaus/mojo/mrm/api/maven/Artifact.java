@@ -379,7 +379,7 @@ public final class Artifact implements Comparable<Artifact> {
      */
     @Override
     public String toString() {
-        final StringBuffer sb = new StringBuffer();
+        final StringBuilder sb = new StringBuilder();
         sb.append("Artifact");
         sb.append("{").append(groupId);
         sb.append(":").append(artifactId);

@@ -1,6 +1,6 @@
 package org.codehaus.mojo.mrm.impl.maven;
 
-import java.util.Collections;
+import java.util.List;
 
 import org.apache.maven.archetype.catalog.ArchetypeCatalog;
 import org.apache.maven.artifact.repository.metadata.Metadata;
@@ -74,7 +74,7 @@ class CompositeArtifactStoreTest {
         snapshotVersion.setClassifier("test");
         snapshotVersion.setUpdated(timeStampDate + timeStampTime);
 
-        versioning.setSnapshotVersions(Collections.singletonList(snapshotVersion));
+        versioning.setSnapshotVersions(List.of(snapshotVersion));
         return versioning;
     }
 }

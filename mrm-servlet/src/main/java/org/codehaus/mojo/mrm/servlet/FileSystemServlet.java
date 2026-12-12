@@ -30,7 +30,6 @@ import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 
-import org.apache.commons.io.IOUtils;
 import org.codehaus.mojo.mrm.api.DefaultDirectoryEntry;
 import org.codehaus.mojo.mrm.api.DirectoryEntry;
 import org.codehaus.mojo.mrm.api.Entry;
@@ -89,7 +88,7 @@ public class FileSystemServlet extends HttpServlet {
                     .ifPresent(sha1Checksum -> resp.addHeader("x-checksum-sha1", sha1Checksum));
 
             try (InputStream source = fileEntry.getInputStream()) {
-                IOUtils.copy(source, resp.getOutputStream());
+                source.transferTo(resp.getOutputStream());
             }
             return;
         }

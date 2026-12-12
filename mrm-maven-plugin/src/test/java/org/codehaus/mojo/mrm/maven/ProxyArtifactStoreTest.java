@@ -19,7 +19,7 @@ package org.codehaus.mojo.mrm.maven;
  * under the License.
  */
 
-import java.util.Collections;
+import java.util.List;
 
 import org.apache.maven.archetype.ArchetypeManager;
 import org.apache.maven.execution.MavenSession;
@@ -50,8 +50,8 @@ class ProxyArtifactStoreTest {
         mavenSession = mock(MavenSession.class);
         when(mavenSession.getCurrentProject()).thenReturn(new MavenProject() {
             {
-                setRemoteArtifactRepositories(Collections.emptyList());
-                setPluginArtifactRepositories(Collections.emptyList());
+                setRemoteArtifactRepositories(List.of());
+                setPluginArtifactRepositories(List.of());
             }
         });
         when(mavenSession.getRepositorySession()).thenReturn(new DefaultRepositorySystemSession());
