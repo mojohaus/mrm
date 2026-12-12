@@ -5,6 +5,7 @@ import java.util.Optional;
 import org.codehaus.mojo.mrm.api.maven.Artifact;
 import org.eclipse.aether.artifact.ArtifactType;
 import org.eclipse.aether.artifact.ArtifactTypeRegistry;
+import org.eclipse.aether.artifact.DefaultArtifact;
 
 import static java.util.Optional.ofNullable;
 
@@ -33,7 +34,7 @@ final class ResolverUtils {
         String version = artifact.getTimestampVersion();
 
         Optional<ArtifactType> artifactType = Optional.ofNullable(artifactTypeRegistry.get(artifact.getType()));
-        return new org.eclipse.aether.artifact.DefaultArtifact(
+        return new DefaultArtifact(
                 groupId,
                 artifactId,
                 ofNullable(artifact.getClassifier())

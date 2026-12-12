@@ -51,6 +51,7 @@ import org.eclipse.aether.RepositorySystemSession;
 import org.eclipse.aether.metadata.DefaultMetadata;
 import org.eclipse.aether.repository.RemoteRepository;
 import org.eclipse.aether.resolution.ArtifactRequest;
+import org.eclipse.aether.resolution.ArtifactResolutionException;
 import org.eclipse.aether.resolution.MetadataRequest;
 import org.eclipse.aether.resolution.MetadataResult;
 import org.slf4j.Logger;
@@ -193,7 +194,7 @@ public class ProxyArtifactStore extends BaseArtifactStore {
                     .orElseThrow(() -> new ArtifactNotFoundException(artifact));
             LOGGER.debug("resolveArtifactFile({}) = {}", artifact, file.getAbsolutePath());
             return file;
-        } catch (org.eclipse.aether.resolution.ArtifactResolutionException e) {
+        } catch (ArtifactResolutionException e) {
             throw new ArtifactNotFoundException(artifact, e);
         }
     }
