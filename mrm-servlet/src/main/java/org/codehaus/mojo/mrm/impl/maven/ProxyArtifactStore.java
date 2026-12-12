@@ -21,6 +21,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -214,9 +215,9 @@ public class ProxyArtifactStore extends BaseArtifactStore {
 
     @Override
     public String getSha1Checksum(Artifact artifact) throws IOException, ArtifactNotFoundException {
-        File sha1File = new File(resolveArtifactFile(artifact).getPath() + ".sha1");
-        if (sha1File.isFile()) {
-            return new String(Files.readAllBytes(sha1File.toPath()), StandardCharsets.US_ASCII);
+        Path sha1File = Path.of(resolveArtifactFile(artifact).getPath() + ".sha1");
+        if (Files.isRegularFile(sha1File)) {
+            return new String(Files.readAllBytes(sha1File), StandardCharsets.US_ASCII);
         } else {
             return null;
         }

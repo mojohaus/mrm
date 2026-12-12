@@ -237,9 +237,9 @@ public class DiskArtifactStore extends BaseArtifactStore {
     @Override
     public String getSha1Checksum(Artifact artifact) throws IOException, ArtifactNotFoundException {
         File file = getFileByBasename(artifact);
-        File sha1File = new File(file.getPath() + ".sha1");
-        if (sha1File.isFile()) {
-            return new String(Files.readAllBytes(sha1File.toPath()), StandardCharsets.US_ASCII);
+        Path sha1File = Path.of(file.getPath() + ".sha1");
+        if (Files.isRegularFile(sha1File)) {
+            return new String(Files.readAllBytes(sha1File), StandardCharsets.US_ASCII);
         } else {
             try (InputStream is = Files.newInputStream(file.toPath())) {
                 return DigestUtils.sha1Hex(is);
@@ -267,7 +267,7 @@ public class DiskArtifactStore extends BaseArtifactStore {
         }
 
         try (OutputStream output = Files.newOutputStream(targetFile.toPath())) {
-            IOUtils.copy(content, output);
+            content.transferTo(output);
         } finally {
             IOUtils.closeQuietly(content);
         }
