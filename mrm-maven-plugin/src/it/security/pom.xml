@@ -26,6 +26,8 @@
           <localRepositoryPath>${project.build.directory}/local-repo-it</localRepositoryPath>
           <projectsDirectory>src/it</projectsDirectory>
           <cloneProjectsTo>${project.build.directory}/it</cloneProjectsTo>
+          <!-- without it, invoker ignores the settings file of each invocation (invoker.settingsFile.N) -->
+          <mergeUserSettings>true</mergeUserSettings>
           <filterProperties>
             <mrm.distribution.url>${mrm.distribution.url}</mrm.distribution.url>
             <mrm.repository.url>${mrm.repository.url}</mrm.repository.url>
