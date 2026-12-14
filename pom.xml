@@ -270,7 +270,7 @@
       <dependency>
         <groupId>io.smallrye.classfile</groupId>
         <artifactId>jdk-classfile-backport</artifactId>
-        <version>27</version>
+        <version>28</version>
       </dependency>
 
       <!-- testing -->
