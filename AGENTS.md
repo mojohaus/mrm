@@ -1,8 +1,5 @@
 # Agent guide for mrm
 
-This file is for automated agents and human contributors working on this repository. It records
-what the code and the POMs do not make obvious.
-
 ## Modules
 
 |         Module          |                                                           Contents                                                           |
@@ -23,10 +20,12 @@ what the code and the POMs do not make obvious.
   the Maven 3.9 line. The root POM sets `minimalMavenBuildVersion` for building the project, and
   `mrm-maven-plugin` declares a literal Maven 3.9.0 as its `<prerequisites>`, the version users
   need. Raising `mavenVersion` must not raise the prerequisite.
-- Fields of the mojo classes are plugin parameters; renaming one changes the plugin's
-  configuration API.
+- Preserve mojo parameter names. They are configuration API.
 
 ## Unit tests
+
+For repository behavior changes, check the requested artifact path and the response a client
+receives, including a missing artifact.
 
 - JUnit 5, under each module's `src/test/java`; `mrm-servlet` also uses Mockito through
   `@ExtendWith(MockitoExtension.class)`.
@@ -73,8 +72,7 @@ what the code and the POMs do not make obvious.
 
 ## Documentation updates
 
-A change that users or contributors can notice ships with the documentation it affects, in the
-same pull request. A refactor with no visible effect needs none.
+Update affected docs in the same PR for user or contributor changes. Internal refactors need no docs.
 
 - A new goal, parameter or default of `mrm-maven-plugin`: the mojo Javadoc, which becomes the goal
   page, and the goal list in `mrm-maven-plugin/src/site/markdown/index.md`.
@@ -89,8 +87,8 @@ same pull request. A refactor with no visible effect needs none.
   literal `${...}` in them as `\${...}`.
 - A page added, removed or renamed: the menu in that module's `src/site/site.xml`. Never rename a
   published page; its URL is linked from elsewhere.
-- The Maven or Java requirement, or how to build and release: `README.md`.
-- A new convention, build gate or test fixture: this file.
+- Keep requirements, build and release steps in `README.md`.
+- Record new conventions, gates and fixtures here.
 - A fix that also applies to the 1.x line: port it to the `mrm-1.x` branch with its documentation,
   so the docs of both lines stay consistent.
 
