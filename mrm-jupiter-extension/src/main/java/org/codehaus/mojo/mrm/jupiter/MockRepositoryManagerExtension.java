@@ -171,7 +171,7 @@ class MockRepositoryManagerExtension implements BeforeAllCallback, AfterAllCallb
             try {
                 targetDirectory = Files.createDirectories(target);
             } catch (IOException e) {
-                throw new IllegalStateException("Failed to create hosted repository directory: " + target);
+                throw new IllegalStateException("Failed to create hosted repository directory: " + target, e);
             }
             stores.add(new DiskArtifactStore(targetDirectory.toFile()).canWrite(true));
         }
@@ -246,7 +246,7 @@ class MockRepositoryManagerExtension implements BeforeAllCallback, AfterAllCallb
                         .newInstance();
             } catch (ReflectiveOperationException e) {
                 throw new IllegalStateException(
-                        mockRepo.transformDirectiveSource() + " is missing default constructor");
+                        mockRepo.transformDirectiveSource() + " is missing default constructor", e);
             }
         }
 
