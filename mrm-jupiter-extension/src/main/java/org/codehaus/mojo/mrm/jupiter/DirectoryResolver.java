@@ -46,7 +46,7 @@ final class DirectoryResolver {
         try {
             return directory.baseBathResolver().getDeclaredConstructor().newInstance();
         } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException(directory.baseBathResolver() + " is missing default constructor");
+            throw new IllegalStateException(directory.baseBathResolver() + " is missing default constructor", e);
         }
     }
 }
