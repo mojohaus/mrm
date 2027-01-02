@@ -41,6 +41,24 @@
             <goal>verify</goal>
           </goals>
         </configuration>
+        <dependencies>
+          <!-- this project has no parent: take the Groovy version of the outer build -->
+          <dependency>
+            <groupId>org.apache.groovy</groupId>
+            <artifactId>groovy</artifactId>
+            <version>@maven-invoker-plugin.groovy.version@</version>
+          </dependency>
+          <dependency>
+            <groupId>org.apache.groovy</groupId>
+            <artifactId>groovy-json</artifactId>
+            <version>@maven-invoker-plugin.groovy.version@</version>
+          </dependency>
+          <dependency>
+            <groupId>org.apache.groovy</groupId>
+            <artifactId>groovy-xml</artifactId>
+            <version>@maven-invoker-plugin.groovy.version@</version>
+          </dependency>
+        </dependencies>
       </plugin>
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
